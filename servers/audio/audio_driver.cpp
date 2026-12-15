@@ -33,6 +33,7 @@
 #include "core/config/project_settings.h"
 #include "core/os/os.h"
 #include "scene/resources/audio/audio_stream.h"
+#include "servers/audio/audio_driver_distrho.h"
 #include "servers/audio/audio_driver_dummy.h"
 #include "servers/audio/audio_server.h"
 
@@ -192,11 +193,13 @@ void AudioDriver::start_sample_playback(const Ref<AudioSamplePlayback> &p_playba
 	}
 }
 
+AudioDriverDistrho AudioDriverManager::distrho_driver;
 AudioDriverDummy AudioDriverManager::dummy_driver;
 AudioDriver *AudioDriverManager::drivers[MAX_DRIVERS] = {
+	&AudioDriverManager::distrho_driver,
 	&AudioDriverManager::dummy_driver,
 };
-int AudioDriverManager::driver_count = 1;
+int AudioDriverManager::driver_count = 2;
 
 void AudioDriverManager::add_driver(AudioDriver *p_driver) {
 	ERR_FAIL_COND(driver_count >= MAX_DRIVERS);

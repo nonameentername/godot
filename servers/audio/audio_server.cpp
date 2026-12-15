@@ -39,6 +39,7 @@
 #include "scene/scene_string_names.h"
 #include "servers/audio/audio_bus_layout.h"
 #include "servers/audio/audio_driver.h"
+#include "servers/audio/audio_driver_distrho.h"
 #include "servers/audio/audio_frame.h"
 #include "servers/audio/effects/audio_effect_compressor.h"
 
@@ -1529,6 +1530,11 @@ double AudioServer::get_time_to_next_mix() const {
 	return AudioDriver::get_singleton()->get_time_to_next_mix();
 }
 
+void AudioServer::process_external(int p_frames) {
+	AudioDriverDistrho *distrho_driver = (AudioDriverDistrho *)AudioDriver::get_singleton();
+	distrho_driver->process_external(p_frames);
+}
+
 double AudioServer::get_time_since_last_mix() const {
 	return AudioDriver::get_singleton()->get_time_since_last_mix();
 }
@@ -1870,6 +1876,8 @@ void AudioServer::update_sample_playback_pitch_scale(const Ref<AudioSamplePlayba
 }
 
 void AudioServer::_bind_methods() {
+	ClassDB::bind_method(D_METHOD("process_external", "frames"), &AudioServer::process_external);
+
 	ClassDB::bind_method(D_METHOD("set_bus_count", "amount"), &AudioServer::set_bus_count);
 	ClassDB::bind_method(D_METHOD("get_bus_count"), &AudioServer::get_bus_count);
 

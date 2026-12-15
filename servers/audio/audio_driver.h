@@ -35,6 +35,7 @@
 #include "servers/audio/audio_server_enums.h"
 
 struct AudioFrame;
+class AudioDriverDistrho;
 class AudioDriverDummy;
 class AudioSample;
 class AudioStream;
@@ -161,6 +162,7 @@ class AudioDriverManager {
 	static AudioDriver *drivers[MAX_DRIVERS];
 	static int driver_count;
 
+	static AudioDriverDistrho distrho_driver;
 	static AudioDriverDummy dummy_driver;
 
 public:
